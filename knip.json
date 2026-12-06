@@ -1,0 +1,35 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "ignoreExportsUsedInFile": true,
+  "workspaces": {
+    ".": {
+      "entry": ["package.json", "scripts/**/*.mjs"]
+    },
+    "apps/worker": {
+      "entry": ["src/scheduled.ts", "src/**/*.test.ts"],
+      "project": ["src/**/*.ts"],
+      "ignoreDependencies": ["@tableback/db", "@tableback/mailer"],
+      "ignoreIssues": { "src/app.ts": ["types"] }
+    },
+    "apps/web": {
+      "entry": ["index.html"],
+      "project": ["src/**/*.{ts,tsx}"]
+    },
+    "apps/landing": {
+      "entry": ["index.html", "src/**/*.ts"],
+      "project": ["src/**/*.ts"]
+    },
+    "packages/contract": {
+      "entry": ["src/**/*.test.ts"],
+      "project": ["src/**/*.ts"]
+    },
+    "packages/db": {
+      "entry": ["src/**/*.test.ts"],
+      "project": ["src/**/*.ts"]
+    },
+    "packages/mailer": {
+      "entry": ["src/**/*.test.ts"],
+      "project": ["src/**/*.ts"]
+    }
+  }
+}

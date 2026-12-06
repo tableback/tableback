@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "baseUrl": ".",
+    "paths": {
+      "@tableback/contract": ["./packages/contract/src/index.ts"],
+      "@tableback/db": ["./packages/db/src/index.ts"],
+      "@tableback/db/schema": ["./packages/db/src/schema.ts"],
+      "@tableback/mailer": ["./packages/mailer/src/index.ts"]
+    }
+  },
+  "include": ["apps/*/src/**/*", "packages/*/src/**/*"]
+}
