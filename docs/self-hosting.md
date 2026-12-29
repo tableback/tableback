@@ -44,6 +44,15 @@ Variables in `apps/worker/wrangler.jsonc` under `vars`:
 | `MAIL_PROVIDER`   | `console` (default, sends nothing) or `resend`.                                          |
 | `MAIL_FROM`       | Verified sender when using Resend, for example `Your Cafe <hello@mail.example.com>`.     |
 
+## Messaging channels
+
+Tableback uses a **hybrid** messaging model so the free-tier promise holds while leaving room for richer channels:
+
+- **Transactional messages** (reward codes, expiry reminders, birthday rewards, referral codes) go out by **email** via the mailer adapter (`console` or `resend`). These are the messages every customer needs to receive a code.
+- **Marketing campaigns** (broadcasts, review asks, win-back) default to **email**, but can optionally be sent over **WhatsApp** when the operator enables it. WhatsApp is opt-in per deployment and per customer consent; it is never the default.
+
+WhatsApp support is planned as an adapter alongside the mailer (`packages/mailer` pattern), not a replacement for it. Enabling it requires a Meta Cloud API app, business verification, and approved message templates — see the consent notes in `docs/privacy.md`. Operators who never enable it pay nothing and lose no functionality; campaigns simply go out by email.
+
 ## 4. Deploy
 
 ```bash

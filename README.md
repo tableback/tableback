@@ -54,6 +54,7 @@ Walk-ins eat, leave, and disappear. Tableback gives the restaurant a permissione
 
 - Consent is explicit, recorded (when, wording version, source), and revocable. The opt-in box starts unticked.
 - Every marketing message carries a one-click unsubscribe link.
+- Messaging is hybrid by design: transactional messages (codes, reminders, birthday rewards) go out by email; marketing campaigns (broadcasts, review asks, win-back) default to email and can optionally go out over WhatsApp when an operator enables it. Email is the only required channel, so the free tier stays free.
 - The operator can delete a customer and their messages, and export their data.
 - You are the data controller for your deployment. See [`docs/privacy.md`](./docs/privacy.md).
 

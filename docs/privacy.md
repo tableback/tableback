@@ -19,4 +19,4 @@ Tableback collects personal data for marketing. If you self-host it, **you are t
 - Show a short privacy notice on the signup form saying who you are, what you collect, why, and how long you keep it.
 - Keep your own Cloudflare and email-provider accounts secure (two-factor on both).
 - Answer access and deletion requests from your customers.
-- Check local rules for SMS and WhatsApp marketing before enabling those channels, which are not built yet.
+- WhatsApp is an optional marketing channel on top of email. Operators who enable it must obtain Meta Cloud API approval, use approved templates, and record consent per channel. Unsubscribe links and `unsubscribed_at` checks apply to every channel, not just email. Email remains the default and only required channel.
